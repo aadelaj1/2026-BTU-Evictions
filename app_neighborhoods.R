@@ -12,15 +12,15 @@ library(tigris)
 library(ggplot2)
 library(tidygeocoder)
 
-my_shapes <- st_read("/Users/aleroadelaja/Desktop/myapp/files/broome_streets/neighborhoods.geojson") #changed this
+my_shapes <- st_read("files/broome_streets/neighborhoods.geojson") #changed this
 #shapefile added
 options(tigris_use_cache = TRUE)
 
 
 # ui creation -------------------------------------------------------------
 # ---- DATA ----------------------------------------------------------------
-llord = read.csv("/Users/aleroadelaja/Desktop/myapp/files/EDIT of Copy of Top Eviction Rates (Oct_1_24-Sep_30_25) - Sheet1.csv")
-hdat = read.csv("/Users/aleroadelaja/Desktop/myapp/files/total - Sheet1.csv") %>% filter(Latitude < 43)
+llord = read.csv("files/EDIT of Copy of Top Eviction Rates (Oct_1_24-Sep_30_25) - Sheet1.csv")
+hdat = read.csv("files/total - Sheet1.csv") %>% filter(Latitude < 43)
 #Are these actually the top_7?
 
 llord$landlord = trimws(llord$landlord)
