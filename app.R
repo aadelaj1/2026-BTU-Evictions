@@ -21,6 +21,14 @@ hdat$Landlord_Group[hdat$Landlord_Group == "Theodore J Sannella"] <- "Daniel Fli
 
 hdat = hdat %>% distinct(actaddress, .keep_all = TRUE)
 
+prop_counts = hdat %>% count(Landlord_Group, name = "n_props")
+
+llord = llord %>%
+  left_join(prop_counts, by = c("landlord" = "Landlord_Group")) %>%
+  mutate(eviction_rate = yearlyfilings / n_props) %>%
+  arrange(desc(yearlyfilings), desc(eviction_rate), desc(code_violations), landlord) %>%
+  mutate(ranking = paste0("#", row_number()))
+
 # precomputed by precompute_geo.R
 geo <- readRDS("files/geo.rds")
 broome         <- geo$broome
@@ -70,6 +78,8 @@ ui <- page_navbar(
          }"
       )
     ),
+    
+    uiOutput("text_size_css"),
     
     selectizeInput(
       "locselect",
@@ -125,6 +135,27 @@ ui <- page_navbar(
   ),
   
   nav_panel(
+    title = "Table",
+    icon = icon("table"),
+    
+    card(
+      card_header(textOutput("table_caption", inline = TRUE)),
+      card_body(
+        tags$style(HTML(".table-controls .shiny-input-container { width: auto !important; margin-bottom: 0 !important; }")),
+        div(
+          class = "table-controls",
+          style = "display: flex; flex-wrap: wrap; align-items: center; gap: 24px;",
+          checkboxInput("ranked_only", "Ranked landlords only", value = FALSE),
+          checkboxInput("group_landlords", "Group by landlord", value = FALSE),
+          downloadButton("dl_table", "Download CSV", class = "btn-sm")
+        ),
+        uiOutput("table_area")
+      ),
+      card_footer("Evictions filed: Oct 2024 to Sep 2025. Landlords with the same number of evictions are ranked by eviction rate (evictions per known property). -- means the landlord is not on our ranked list.")
+    )
+  ),
+  
+  nav_panel(
     title = "About Us",
     icon = icon("circle-info"),
     
@@ -133,6 +164,11 @@ ui <- page_navbar(
       card_body(htmlOutput("bginfo")),
       fill = FALSE
     )
+  ),
+  
+  nav_spacer(),
+  nav_item(
+    input_switch("bigtext", "Larger text", value = FALSE)
   )
 )
 
@@ -419,9 +455,101 @@ server <- function(input, output, session) {
   })
   
   
+  table_dat <- reactive({
+    req(input$locselect, input$llordselect)
+    
+    tdat = disp_dat()
+    
+    if (input$llordselect != "All") {
+      tdat = tdat %>% filter(Landlord_Group == input$llordselect)
+    }
+    
+    if (isTRUE(input$ranked_only)) {
+      tdat = tdat %>% filter(Landlord_Group %in% llord$landlord)
+    }
+    
+    tdat %>%
+      st_drop_geometry() %>%
+      left_join(llord %>% select(landlord, ranking, yearlyfilings),
+                by = c("Landlord_Group" = "landlord")) %>%
+      mutate(rank_num = parse_number(ranking)) %>%
+      arrange(rank_num, Landlord_Group, actaddress) %>%
+      select(Rank = ranking,
+             Landlord = Landlord_Group,
+             `Evictions filed` = yearlyfilings,
+             Address = actaddress)
+  })
+  
+  output$table_caption <- renderText({
+    n = nrow(table_dat())
+    word = ifelse(n == 1, "property", "properties")
+    n_ll = length(unique(table_dat()$Landlord))
+    ll_word = ifelse(n_ll == 1, "landlord", "landlords")
+    place = ifelse(input$locselect == "Binghamton", "Binghamton", "Broome County")
+    
+    if (input$llordselect == "All") {
+      paste0("Showing ", n, " ", word, " from ", n_ll, " ", ll_word, " in ", place)
+    } else {
+      paste0("Showing ", n, " ", word, " for ", input$llordselect, " in ", place)
+    }
+  })
+  
+  output$addr_table <- renderTable({
+    table_dat()
+  }, na = "--", striped = TRUE, hover = TRUE, width = "100%")
+  
+  output$table_area <- renderUI({
+    if (!isTRUE(input$group_landlords)) {
+      return(tableOutput("addr_table"))
+    }
+    
+    tdat = table_dat()
+    
+    tagList(lapply(unique(tdat$Landlord), function(name) {
+      rows = tdat %>% filter(Landlord == name)
+      n = nrow(rows)
+      word = ifelse(n == 1, "property", "properties")
+      
+      if (is.na(rows$Rank[1])) {
+        title = paste0(name, " (", n, " ", word, ")")
+      } else {
+        title = paste0(rows$Rank[1], " ", name, " (", rows$`Evictions filed`[1], " evictions filed, ", n, " ", word, ")")
+      }
+      
+      tags$details(
+        style = "border-bottom: 1px solid #dee2e6; padding: 6px 0;",
+        tags$summary(title, style = "cursor: pointer;"),
+        tags$ul(lapply(rows$Address, tags$li))
+      )
+    }))
+  })
+  
+  output$dl_table <- downloadHandler(
+    filename = function() {
+      paste0("worst_evictors_table_", Sys.Date(), ".csv")
+    },
+    content = function(file) {
+      write.csv(table_dat(), file, row.names = FALSE, na = "")
+    }
+  )
+  
+  
   # ---- TEXT OUTPUTS --------------------------------------------------------
   output$landlord_text <- renderText({
     print(RV$llord_click)
+  })
+  
+  output$address_text1 <- renderText({
+    RV$add
+  })
+  
+  output$text_size_css <- renderUI({
+    if (isTRUE(input$bigtext)) {
+      tags$style(HTML("
+        html { font-size: 125%; }
+        .leaflet-tooltip { font-size: 16px !important; }
+      "))
+    }
   })
   
   output$bginfo = renderText({

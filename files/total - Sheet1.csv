@@ -499,9 +499,7 @@ actaddress,Latitude,Longitude,Landlord_Group,code_violations
 "7 Crandall St, Binghamton, NY 13905",42.102536,-75.927209,Matthew Dimicco,6
 "467 Chenango St, Binghamton, NY 13901",42.114311,-75.902626,Matthew Dimicco,4
 "22 Doubleday St, Binghamton, NY 13901",42.105984,-75.903729,Matthew Dimicco,9
-"87 Oak St, Binghamton, NY 13905
-
-",42.097176,-75.920751,Matthew Dimicco,
+"87 Oak St, Binghamton, NY 13905",42.097176,-75.920751,Matthew Dimicco,
 "139 Oak St, Binghamton, NY 13905",42.101571,-75.919263,Matthew Dimicco,
 "178 Oak St, Binghamton, NY 13905",42.104816,-75.91768,"Charles L Fox, Jr",
 "1.5 Irving Ave, Binghamton, NY 13901",42.111946,-75.903642,"Charles L Fox, Jr",
@@ -580,7 +578,7 @@ actaddress,Latitude,Longitude,Landlord_Group,code_violations
 "20.5 Lyon St, Binghamton, NY 13901",42.108333,-75.90146,Anh The Ly,
 "22 Lyon St, Binghamton, NY 13901",42.108269,-75.90076,Anh The Ly,
 "189 Murray St, Binghamton, NY 13905",42.106458,-75.919184,Anh The Ly,
-"55 North St, Binghamton, NY 13905",42.102049,75.925021,Anh The Ly,
+"55 North St, Binghamton, NY 13905",42.102049,-75.925021,Anh The Ly,
 "56 North St, Binghamton, NY 13905",42.102344,-75.924873,Anh The Ly,
 "186 Oak St, Binghamton, NY 13905",42.105743,-75.917443,Anh The Ly,
 "186.5 Oak St, Binghamton, NY 13905",42.101104,-75.919145,Anh The Ly,
@@ -641,7 +639,7 @@ actaddress,Latitude,Longitude,Landlord_Group,code_violations
 "46 Chestnut St, Binghamton, NY 13905",42.096048,-75.926536,Amicus NY LLC,
 "47 Chestnut St, Binghamton, NY 13905",42.096157,-75.927067,Amicus NY LLC,
 "48 Chestnut St, Binghamton, NY 13905",42.096182,-75.92655,Amicus NY LLC,
-"49 Chestnut St, Binghamton, NY 13905",42.096299,75.927029,Amicus NY LLC,
+"49 Chestnut St, Binghamton, NY 13905",42.096299,-75.927029,Amicus NY LLC,
 "54 Chestnut St, Binghamton, NY 13905",42.096601,-75.926581,Amicus NY LLC,
 "51 Chestnut St, Binghamton, NY 13905",42.096422,-75.927039,Amicus NY LLC,
 "50 Chestnut St, Binghamton, NY 13905",42.09632,-75.926579,Amicus NY LLC,
@@ -655,7 +653,7 @@ actaddress,Latitude,Longitude,Landlord_Group,code_violations
 "9 Eaton Pl, Binghamton, NY 13905",42.096512,-75.919446,Amicus NY LLC,
 "66 Chestnut St, Binghamton, NY 13905",42.097398,-75.926656,Amicus NY LLC,
 "167 Court St, Binghamton, NY 13901",42.099928,-75.907546,Amicus NY LLC,
-"11 Eaton Pl, Binghamton, NY 13905",42.09658,75.919719,Amicus NY LLC,
+"11 Eaton Pl, Binghamton, NY 13905",42.09658,-75.919719,Amicus NY LLC,
 "15 Eaton Pl, Binghamton, NY 13905",42.09664,-75.919997,Amicus NY LLC,
 "25 Fayette St, Binghamton, NY 13901",42.099098,-75.904545,Amicus NY LLC,
 "16 Florence Ave, Binghamton, NY 13905",42.096366,-75.919517,Amicus NY LLC,
