@@ -12,9 +12,12 @@ library(tigris)
 library(ggplot2)
 library(tidygeocoder)
 
+dir.create("~/Desktop/2026-BTU-Evictions/files/broome_streets", recursive = TRUE)
+
 my_shapes <- st_read("files/broome_streets/neighborhoods.geojson") #changed this
 #shapefile added
 options(tigris_use_cache = TRUE)
+
 
 
 # ui creation -------------------------------------------------------------
